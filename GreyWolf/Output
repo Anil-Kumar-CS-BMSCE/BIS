@@ -1,0 +1,59 @@
+=== GWO Monthly Budget & Expense Splitter ===
+Enter your total monthly income (₹): 100000
+Enter number of expense categories (e.g., Rent, Food, Travel): 3
+
+--- Category 1 ---
+Category Name: rent
+Minimum monthly amount needed for rent (₹): 20000
+Penalty multiplier if rent is underfunded (e.g., 5 for Rent, 2 for Fun): 10
+
+--- Category 2 ---
+Category Name: food
+Minimum monthly amount needed for food (₹): 15000
+Penalty multiplier if food is underfunded (e.g., 5 for Rent, 2 for Fun): 5
+
+--- Category 3 ---
+Category Name: travel
+Minimum monthly amount needed for travel (₹): 50000
+Penalty multiplier if travel is underfunded (e.g., 5 for Rent, 2 for Fun): 15
+
+Running Grey Wolf Optimizer...
+
+============================================================
+  1ST BEST SOLUTION (ALPHA WOLF)
+============================================================
+Category: rent             | Min Needed: ₹20000   | Allocated: ₹20059
+Category: food             | Min Needed: ₹15000   | Allocated: ₹15079
+Category: travel           | Min Needed: ₹50000   | Allocated: ₹50046
+------------------------------------------------------------
+Total Expenses      : ₹85184
+Underfund Penalty   : ₹0.00
+Overspend Penalty   : ₹0.00
+NET SAVINGS         : ₹14816
+============================================================
+
+============================================================
+  2ND BEST SOLUTION (BETA WOLF)
+============================================================
+Category: rent             | Min Needed: ₹20000   | Allocated: ₹19981
+Category: food             | Min Needed: ₹15000   | Allocated: ₹15068
+Category: travel           | Min Needed: ₹50000   | Allocated: ₹50008
+------------------------------------------------------------
+Total Expenses      : ₹85057
+Underfund Penalty   : ₹190.00
+Overspend Penalty   : ₹0.00
+NET SAVINGS         : ₹14943
+============================================================
+
+============================================================
+  3RD BEST SOLUTION (DELTA WOLF)
+============================================================
+Category: rent             | Min Needed: ₹20000   | Allocated: ₹20059
+Category: food             | Min Needed: ₹15000   | Allocated: ₹15042
+Category: travel           | Min Needed: ₹50000   | Allocated: ₹50237
+------------------------------------------------------------
+Total Expenses      : ₹85338
+Underfund Penalty   : ₹0.00
+Overspend Penalty   : ₹0.00
+NET SAVINGS         : ₹14662
+============================================================
