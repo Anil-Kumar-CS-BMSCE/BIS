@@ -1,0 +1,86 @@
+import random
+import math
+
+GRID_SIZE = 3
+GENERATIONS = 10
+
+SUN_ELEVATION = 55
+SUN_AZIMUTH = 180
+
+def fitness(tilt, azimuth):
+    elevation = math.radians(SUN_ELEVATION)
+    tilt = math.radians(tilt)
+    azimuth = math.radians(azimuth - SUN_AZIMUTH)
+
+    power = (
+        math.sin(elevation) * math.cos(tilt)
+        + math.cos(elevation) * math.sin(tilt) * math.cos(azimuth)
+    )
+
+    return max(0, power) * 100
+
+def initialize_population():
+    return [
+        [
+            [random.uniform(0, 60), random.uniform(90, 270)]
+            for j in range(GRID_SIZE)
+        ]
+        for i in range(GRID_SIZE)
+    ]
+
+def get_neighbors(grid, x, y):
+    neighbors = []
+
+    for i in range(max(0, x - 1), min(GRID_SIZE, x + 2)):
+        for j in range(max(0, y - 1), min(GRID_SIZE, y + 2)):
+            if i != x or j != y:
+                neighbors.append(grid[i][j])
+
+    return neighbors
+
+grid = initialize_population()
+
+best_solution = None
+best_fitness = -1
+
+for generation in range(GENERATIONS):
+
+    new_grid = [[None for j in range(GRID_SIZE)] for i in range(GRID_SIZE)]
+
+    for i in range(GRID_SIZE):
+        for j in range(GRID_SIZE):
+
+            current = grid[i][j]
+            neighbors = get_neighbors(grid, i, j)
+
+            candidates = [current] + neighbors
+
+            best_neighbor = max(
+                candidates,
+                key=lambda p: fitness(p[0], p[1])
+            )
+
+            tilt = best_neighbor[0] + random.uniform(-2, 2)
+            azimuth = best_neighbor[1] + random.uniform(-3, 3)
+
+            tilt = max(0, min(60, tilt))
+            azimuth = max(90, min(270, azimuth))
+
+            new_grid[i][j] = [tilt, azimuth]
+
+            current_fitness = fitness(tilt, azimuth)
+
+            if current_fitness > best_fitness:
+                best_fitness = current_fitness
+                best_solution = [tilt, azimuth]
+
+    grid = new_grid
+
+    print("Generation:", generation + 1)
+    print("Best Power:", round(best_fitness, 2), "%")
+    print()
+
+print("OPTIMAL SOLAR PANEL POSITION")
+print("Tilt Angle:", round(best_solution[0], 2), "degrees")
+print("Azimuth Angle:", round(best_solution[1], 2), "degrees")
+print("Maximum Solar Power:", round(best_fitness, 2), "%")
